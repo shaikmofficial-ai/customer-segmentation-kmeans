@@ -1,6 +1,6 @@
 # 🛍️ Customer Segmentation using K-Means Clustering
 
-An unsupervised machine learning project that groups customers into distinct segments based on their purchasing behavior and demographics, using the **K-Means clustering** algorithm. The segments help businesses design targeted marketing strategies, improve retention, and increase revenue.
+An unsupervised machine learning project that groups mall customers into distinct segments based on **Annual Income** and **Spending Score** using the **K-Means clustering** algorithm. The segments help businesses design targeted marketing strategies, improve retention, and increase revenue.
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-orange)
@@ -26,13 +26,15 @@ An unsupervised machine learning project that groups customers into distinct seg
 Businesses often treat all customers the same, which wastes marketing effort. This project uses K-Means clustering to discover natural groupings in customer data so each group can be targeted with a tailored strategy.
 
 ## 🎯 Problem Statement
-Given customer data (e.g., age, annual income, spending score), identify distinct customer groups without predefined labels, and interpret what makes each group unique.
+Given customer data, identify distinct customer groups without predefined labels, and interpret what makes each group unique so that marketing teams can act on them.
 
 ## 📊 Dataset
 - **File:** `customers.csv` (included in this repository)
 - **Source:** [Add dataset name / Kaggle link]
 - **Records:** [number of rows]
-- **Features used:** [e.g., Age, Annual Income, Spending Score]
+- **Features used for clustering:**
+  - `Annual Income (k$)`
+  - `Spending Score (1-100)`
 
 ## 🛠️ Tech Stack
 - **Language:** Python
@@ -41,26 +43,32 @@ Given customer data (e.g., age, annual income, spending score), identify distinc
 
 ## ⚙️ Project Workflow
 1. **Data Loading** – Import and inspect the dataset
-2. **Data Cleaning** – Handle missing values and duplicates
-3. **Exploratory Data Analysis (EDA)** – Distributions and feature relationships
-4. **Feature Selection & Scaling** – Select relevant features and scale them
-5. **Finding Optimal K** – Elbow Method (WCSS) and Silhouette Score
-6. **Model Training** – Fit K-Means with the optimal number of clusters
-7. **Cluster Visualization** – Scatter plots of the segments
-8. **Segment Profiling** – Analyze and name each customer segment
+2. **Data Cleaning & EDA** – Check missing values, distributions, and feature relationships
+3. **Feature Selection** – Select Annual Income and Spending Score as clustering features
+4. **Finding Optimal K** – Run K-Means for K = 1 to 10 and plot WCSS (Elbow Method)
+5. **Model Training** – Fit K-Means with `init='k-means++'`, `n_clusters=5`, `random_state=42`
+6. **Cluster Visualization** – Scatter plot of the 5 clusters with centroids
+7. **Segment Profiling** – Interpret each customer segment
 
 ## 📈 Results
-- **Optimal number of clusters (K):** [your value]
-- **Silhouette Score:** [your value]
+- **Algorithm:** K-Means (`k-means++` initialization, `random_state=42`)
+- **Optimal number of clusters (K):** 5 (chosen using the Elbow Method)
+- **Elbow value (WCSS at K=5):** [add value]
+- **Silhouette Score:** [add value]
 
-| Cluster | Profile | Suggested Strategy |
-|---------|---------|--------------------|
-| 0 | [e.g., High income, high spending] | [e.g., Loyalty programs, premium offers] |
-| 1 | [e.g., Low income, high spending] | [e.g., Discounts and bundles] |
-| 2 | [e.g., High income, low spending] | [e.g., Personalized campaigns] |
-| 3 | [e.g., Low income, low spending] | [e.g., Low-cost engagement] |
+### Customer Segments
 
-> All plots (elbow curve, cluster visualizations) are available inside the notebook.
+| Cluster | Income | Spending | Segment Profile | Suggested Strategy |
+|---------|--------|----------|-----------------|--------------------|
+| [ID] | High | High | Target customers | Loyalty programs, premium offers, early access |
+| [ID] | High | Low | Careful spenders | Personalized campaigns to raise engagement |
+| [ID] | Low | High | Impulsive spenders | Discounts, bundles, and promotions |
+| [ID] | Low | Low | Sensible customers | Low-cost engagement, budget deals |
+| [ID] | Medium | Medium | Standard customers | General offers and upselling |
+
+> Verify each cluster's profile against the plot in the notebook before finalizing.
+
+All plots (Elbow curve and cluster visualization) are available inside the notebook.
 
 ## 📁 Project Structure
 ```
@@ -93,10 +101,10 @@ customer-segmentation-kmeans/
 Make sure `customers.csv` stays in the same folder as the notebook so the data loads correctly.
 
 ## 🔮 Future Improvements
-- Compare with other algorithms (DBSCAN, Hierarchical, Gaussian Mixture)
-- Add RFM (Recency, Frequency, Monetary) features
-- Deploy as a Streamlit web app
-- Predict the segment of a new customer using the trained model
+- Add more features such as Age and Gender
+- Compare with DBSCAN, Hierarchical Clustering, and Gaussian Mixture
+- Evaluate using Silhouette and Davies-Bouldin scores
+- Deploy as a Streamlit web app to predict the segment of a new customer
 
 ## 👤 Author
 **Shaik**
