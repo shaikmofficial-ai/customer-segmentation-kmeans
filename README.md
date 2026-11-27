@@ -101,7 +101,7 @@ Make sure `customers.csv` stays in the same folder as the notebook so the data l
 ## 👤 Author
 **Shaik**
 - GitHub: [@shaikmofficial-ai](https://github.com/shaikmofficial-ai)
-- LinkedIn: [Add your LinkedIn URL]
+- LinkedIn: https://www.linkedin.com/in/shaik-abdulla-449923380/
 
 ## ⭐ Support
 If you found this project useful, please give it a star!
